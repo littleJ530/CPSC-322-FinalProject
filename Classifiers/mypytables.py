@@ -1,4 +1,4 @@
-import myUtils
+import Classifiers.myUtils
 
 import copy
 import csv
