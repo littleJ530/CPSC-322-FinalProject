@@ -1,0 +1,4 @@
+{
+  "name": "CPSC 322 Anaconda",
+  "image": "continuumio/anaconda3:2024.06-1"  
+}

@@ -1,5 +1,5 @@
 import math
-from mysklearn import mypytable
+import Classifiers.mypytables
 
 def get_frequency(values):
     frequencies = []
