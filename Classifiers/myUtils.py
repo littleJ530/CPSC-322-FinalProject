@@ -1,5 +1,5 @@
 import math
-import Classifiers.mypytables
+import Classifiers.mypytables as mypytable
 
 def get_frequency(values):
     frequencies = []
@@ -121,3 +121,55 @@ def averageMissingValues(inFile, outFile, columns):
 def clear(filename):
     with open(filename, "w") as file:
         pass
+
+
+def majority_label(values):
+    frequency = get_frequency(values)
+    return frequency[0][0]
+
+def entropy(values):
+    frequencies = get_frequency(values)
+    total = len(values)
+
+    result = 0
+
+    for value, count in frequencies:
+        probability = count/total
+        result -= probability * math.log2(probability)
+
+    return result
+
+def information_gain(X, y, attribute):
+    total_entropy = entropy(y)
+    partitions = {}
+    for row, label in zip(X,y):
+        value = row[attribute]
+        if value not in partitions:
+            partitions[value] = []
+        partitions[value].append(label)
+    weighted_entropy = 0
+    for labels in partitions.values():
+        weight = len(labels)/len(y)
+        weighted_entropy += weight * entropy(labels)
+    return total_entropy - weighted_entropy
+
+def select_attribute(X, y, available, F, rng):
+    candidates = rng.sample(available, min(F, len(available)))
+    best_attribute = candidates[0]
+    best_gain = information_gain(X, y, best_attribute)
+
+    for attribute in candidates[1:]:
+        gain = information_gain(X, y, attribute)
+
+        if gain > best_gain:
+            best_gain = gain
+            best_attribute = attribute
+
+    return best_attribute
+
+def accuracy(actual, predicted):
+    correct = 0
+    for a, p in zip(actual, predicted):
+        if a==p:
+            correct +=1
+    return correct / len(actual)
