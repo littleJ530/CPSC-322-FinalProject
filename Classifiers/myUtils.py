@@ -1,6 +1,42 @@
 import math
 import Classifiers.mypytables as mypytable
 
+def get_mean(values):
+    total = 0
+    count = 0
+    for value in values:
+        total += value
+        count += 1
+
+    return (total/count)
+
+def get_median(values):
+    values = sorted(values)
+    mid = len(values) // 2
+
+    return values[mid]
+
+def get_mode(values):
+    counts = {}
+    for value in values:
+        if value in counts:
+            counts[value] += 1
+        else:
+            counts[value] = 1
+
+    mode_pair = max(counts.items(), key=lambda item: item[1])
+
+    return mode_pair
+
+def get_min(values):
+    return min(values)
+
+def get_max(values):
+    return max(values)
+
+def get_range(values):
+    return max(values) - min(values)
+
 def get_frequency(values):
     frequencies = []
 
