@@ -1,6 +1,20 @@
 import math
 import Classifiers.mypytables as mypytable
 
+def classify_emission(value):
+
+    if 0.01 <= value <= 0.185:
+        return "Good"
+
+    elif 0.186 <= value <= 0.386:
+        return "Acceptable"
+
+    elif 0.387 <= value <= 10.99:
+        return "Bad"
+
+    else:
+        return "Outside Range"
+
 def get_mean(values):
     total = 0
     count = 0
